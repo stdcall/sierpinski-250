@@ -1,0 +1,13 @@
+[project]
+name = "sierpinski-250"
+version = "1.0.0"
+description = "Build and validate 250 zadach po elementarnoi teorii chisel by Sierpinski"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "pypdf==6.14.2",
+    "PyMuPDF==1.27.2.3",
+    "Pillow==12.3.0",
+]
+
+[tool.uv]
+package = false

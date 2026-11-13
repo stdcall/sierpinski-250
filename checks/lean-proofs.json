@@ -1,0 +1,89 @@
+[
+  {
+    "file": "checks/lean/Sierpinski250/SquarePlusOne.lean",
+    "declarations": [
+      "Sierpinski250.SquarePlusOne.sq_add_one_eq",
+      "Sierpinski250.SquarePlusOne.dvd_sub_one",
+      "Sierpinski250.SquarePlusOne.eq_one_of_dvd_sub_one",
+      "Sierpinski250.SquarePlusOne.dvd_iff_eq_one"
+    ],
+    "book": "Задача 1 (с. 16) и её решение (с. 38): тождество n^2 + 1 = n(n + 1) - (n - 1), переход к n + 1 | n - 1 и ответ: для натурального n число n^2 + 1 делится на n + 1 тогда и только тогда, когда n = 1.",
+    "limitations": "Натуральные числа книги — n ≥ 1, гипотеза явная (при n = 0 делимость 1 | 1 верна); вычитание решения — в целых числах.",
+    "passages": [
+      "pr:n-squared-plus-one-div-n-plus-one",
+      "sol:n-squared-plus-one-div-n-plus-one"
+    ],
+    "required_olean": [
+      "Mathlib/Algebra/Ring/Int/Defs.olean",
+      "Mathlib/Data/Int/GCD.olean",
+      "Mathlib/Tactic/Linarith.olean",
+      "Mathlib/Tactic/Ring.olean"
+    ]
+  },
+  {
+    "file": "checks/lean/Sierpinski250/TwoPowSubOne.lean",
+    "declarations": [
+      "Sierpinski250.TwoPowSubOne.pow_sub_one_eq_one",
+      "Sierpinski250.TwoPowSubOne.orderOf_two_spec",
+      "Sierpinski250.TwoPowSubOne.not_dvd_two_pow_sub_one"
+    ],
+    "book": "Задача 25 (с. 17) и её решение — доказательство Шинцеля (с. 45): для простого p | 2^n - 1 показатель δ числа 2 по модулю p делит p - 1 и n и больше 1; отсюда для наименьшего простого делителя p числа n > 1 противоречие, и n не делит 2^n - 1.",
+    "limitations": "Показатель δ — orderOf (2 : ZMod p), p — Nat.minFac n; малая теорема Ферма выведена из порядка группы обратимых элементов ZMod p. Нечётность p из книги заменена равносильным условием 2 ≠ 0 в ZMod p.",
+    "passages": [
+      "pr:no-n-over-1-div-2-pow-n-minus-1",
+      "sol:no-n-over-1-div-2-pow-n-minus-1"
+    ],
+    "required_olean": [
+      "Mathlib/Algebra/Field/ZMod.olean",
+      "Mathlib/Data/Nat/Totient.olean",
+      "Mathlib/GroupTheory/OrderOfElement.olean"
+    ]
+  },
+  {
+    "file": "checks/lean/Sierpinski250/FermatNumberGcd.lean",
+    "declarations": [
+      "Sierpinski250.FermatNumberGcd.pow_sub_one_eq_one",
+      "Sierpinski250.FermatNumberGcd.two_pow_dvd_prime_sub_one",
+      "Sierpinski250.FermatNumberGcd.modEq_one_of_dvd",
+      "Sierpinski250.FermatNumberGcd.divisor_form",
+      "Sierpinski250.FermatNumberGcd.two_pow_mul_add_one_gt",
+      "Sierpinski250.FermatNumberGcd.lt_of_dvd",
+      "Sierpinski250.FermatNumberGcd.gcd_eq_one"
+    ],
+    "book": "Задача 44 а) (с. 19) и решение а) (с. 51): цитируемая теорема — каждый делитель > 1 числа F_n = 2^(2^n) + 1, n ≥ 2, имеет вид 2^(n+2) k + 1 с натуральным k; неравенство 2^(n+2) k + 1 ≥ 2^(n+2) + 1 > n; поэтому каждый делитель > 1 числа F_n больше n и (n, F_n) = 1 для n = 1, 2, …",
+    "limitations": "Цитируемую теорему книга не доказывает, здесь она доказана классическим рассуждением (порядок 2 по модулю простого делителя равен 2^(n+1), 2 — квадрат: 2 = (x^3 - x)^2 при x = 2^(2^(n-2))). Гипотеза n ≥ 1 явная: при n = 0 (0, 3) = 3. Часть б) задачи 44 не формализована.",
+    "passages": [
+      "pr:gcd-n-with-fermat-number-and-2-pow-n-minus-1",
+      "sol:gcd-n-with-fermat-number-and-2-pow-n-minus-1"
+    ],
+    "required_olean": [
+      "Mathlib/Algebra/Field/ZMod.olean",
+      "Mathlib/Data/Nat/Factorization/Induction.olean",
+      "Mathlib/Data/Nat/Totient.olean",
+      "Mathlib/GroupTheory/OrderOfElement.olean",
+      "Mathlib/Tactic/LinearCombination.olean"
+    ]
+  },
+  {
+    "file": "checks/lean/Sierpinski250/FactorialExponent.lean",
+    "declarations": [
+      "Sierpinski250.FactorialExponent.div_pow_eq_zero",
+      "Sierpinski250.FactorialExponent.card_multiples",
+      "Sierpinski250.FactorialExponent.factorization_factorial",
+      "Sierpinski250.FactorialExponent.factorization_factorial_le",
+      "Sierpinski250.FactorialExponent.factorization_factorial_100_two",
+      "Sierpinski250.FactorialExponent.factorization_factorial_100_five",
+      "Sierpinski250.FactorialExponent.ten_pow_dvd_factorial_100"
+    ],
+    "book": "Приложение, теорема 1 с формулой (1) (с. 147): показатель простого p в n! равен [n/p] + [n/p^2] + …; шаг доказательства — среди 1, …, n ровно [n/m] чисел делятся на m; пример на с. 148: показатели 2 и 5 в 100! равны 97 и 24, 100! оканчивается 24 нулями.",
+    "limitations": "Соответствие с формулой Лежандра mathlib (Nat.Prime.emultiplicity_factorial), переписанной в терминах книги: показатель — (n !).factorization p, ряд — конечная сумма по 1 ≤ k < b для любого b с n < p^b. Сама формула доказана в mathlib, а не подсчётом книги; из подсчёта формализован только шаг о числе кратных. Пример со 100! метки не имеет. Остальное приложение (постулат Бертрана) не формализовано.",
+    "passages": [
+      "th:factorial-exponent",
+      "eq:factorial-exponent"
+    ],
+    "required_olean": [
+      "Mathlib/Data/Nat/Factorization/Basic.olean",
+      "Mathlib/Data/Nat/Multiplicity.olean"
+    ]
+  }
+]
